@@ -1,6 +1,6 @@
 import hashlib
 import hmac
-
+from coincurve import PrivateKey
 
 def GenerateMasterPrivateKeyAndMasterChainCode(MnemonicSeed_Str):
 
@@ -16,3 +16,17 @@ def GenerateMasterPrivateKeyAndMasterChainCode(MnemonicSeed_Str):
     MasterChainCode_Str = HashOfSeedAndKey_Str[64:128]    #Last 32 byte
 
     return MasterPrivateKey_Str, MasterChainCode_Str
+
+def GenerateMasterPublicKey(MasterPrivateKey_Str):
+
+    #Converting the master private key in an object from the Coincurve library
+    MasterPrivateKey_Coincurve = PrivateKey(bytes.fromhex(MasterPrivateKey_Str))
+
+    #Creating the Master Public Key
+    MasterPublicKey_Coincurve = MasterPrivateKey_Coincurve.public_key
+
+    #Extracting the coordinates from the public key (since the public key is a coordinate)
+    MasterPublicKeyXCoordinate_Int, MasterPublicKeyYCoordinate_Int = MasterPublicKey_Coincurve.point()
+
+    #Returning the public key's coordinates
+    return MasterPublicKeyXCoordinate_Int, MasterPublicKeyYCoordinate_Int
