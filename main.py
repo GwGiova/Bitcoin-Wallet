@@ -50,4 +50,4 @@ StringContainingAllWords_Str = BIP39.GeneratingMnemonicWords(NumberPlusChecksum_
 
 MasterSeed_Str, Salt_Str = BIP39.GeneratingMnemonicWordsSeed(StringContainingAllWords_Str)
 
-BIP32.GenerateMasterPrivateKeyAndMasterChainCode(MasterSeed_Str)
+MasterPrivateKey_Str, MasterChainCode_Str = BIP32.GenerateMasterPrivateKeyAndMasterChainCode(MasterSeed_Str)
