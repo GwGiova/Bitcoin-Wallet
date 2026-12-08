@@ -19,4 +19,6 @@ NumberPlusChecksum_Int = int(NumberPlusChecksumInBinaryFormat_Str, 2)
 
 BIP39_MnemonicWordsList = BIP39.GeneratingMnemonicWords(NumberPlusChecksumInBinaryFormat_Str)
 
-print(BIP39_MnemonicWordsList)
+BIP39_MasterSeed_Str, BIP39Password_Str = BIP39.GeneratingMnemonicWordsSeed(BIP39_MnemonicWordsList)
+
+#BIP39 Implementation Finishes Here
