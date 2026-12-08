@@ -14,5 +14,8 @@ NumberWithEntropyChosen_Int, NumberWithEntropyChosenBitRepresentation_Str = BIP3
 Checksum_Int, ChecksumBinFormat_Str = BIP39.CalculatingTheChecksum(NumberWithEntropyChosen_Int, EntropyChosenByTheUser_Int)
 
 #Number Generated + Checksum in its formats
-NumberPlusChecksum_Int = int(str(NumberWithEntropyChosen_Int) + str(ChecksumBinFormat_Str))
 NumberPlusChecksum_Str = NumberWithEntropyChosenBitRepresentation_Str + ChecksumBinFormat_Str
+NumberPlusChecksum_Int = int(NumberPlusChecksum_Str, 2)
+
+print(f"Number Plus Checksum (int): {NumberPlusChecksum_Int}")
+print(f"Number Plus Checksum (str): {NumberPlusChecksum_Str}")
