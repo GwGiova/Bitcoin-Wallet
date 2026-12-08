@@ -16,9 +16,7 @@ def CalculatingTheChecksum(NumberWithEntropyChosenInBitRepresentation_Int, Entro
     #I had the int representation of the Number generated, so
     #With .to_bytes() i converted it in a byte variable
     HashInHexFormat_Str = hashlib.sha256(NumberWithEntropyChosenInBitRepresentation_Int.to_bytes
-    (EntropyChosenByTheUser_Int, "little")).digest().hex()
-
-    print(HashInHexFormat_Str)
+    (EntropyChosenByTheUser_Int // 8, "big")).digest().hex()
 
     #Explaining the following line of code:
     #Inside the bin() function i convert the Hash in the Hexadecimal format, into its int representation
@@ -85,6 +83,3 @@ def GeneratingMnemonicWordsSeed(StringContainingAllWords_Str):
     MasterSeed_Str = hashlib.pbkdf2_hmac(ALGORITHM_USED_STR, StringContainingAllWords_Str.encode(ENCODING_USED_STR), SALT_STR.encode(ENCODING_USED_STR), ITERATION_COUNT_INT).hex()
 
     return MasterSeed_Str, SaltPassword_Str
-
-
-CalculatingTheChecksum(1482673597477480105288751307582678338331394138594067610408022024597179027971267968830517531520892347, 128)
