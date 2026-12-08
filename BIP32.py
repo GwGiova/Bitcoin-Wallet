@@ -56,6 +56,7 @@ def GenerateChildKeys(IsItHardened_Bool, ParentChainCode_Int, ParentPrivateKey_I
 
         ChildPublicKeyYCoordinates_Bytes = ChildPublicKeyYCoordinates_Int.to_bytes(32, "big")
 
+        #04 is the prefix for the uncompressed public key
         ChildPublicKeyUncompressed_Bytes = b'\x04' + ChildPublicKeyXCoordinates_Bytes + ChildPublicKeyYCoordinates_Bytes
 
         ChildPublicKeyUncompressedHexFormat_Str = hex(int.from_bytes(ChildPublicKeyUncompressed_Bytes, "big")).zfill(65)
