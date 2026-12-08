@@ -5,17 +5,20 @@ import MnemonicWordsList
 def GeneratingNumberWithEntropy(EntropyChosenByTheUser_Int):
 
     NumberWithEntropyChosen_Int = secrets.randbits(EntropyChosenByTheUser_Int)
+    NumberWithEntropyChosen_Str = bin(NumberWithEntropyChosen_Int)[2:].zfill(EntropyChosenByTheUser_Int)
 
-    return NumberWithEntropyChosen_Int
+    return NumberWithEntropyChosen_Int, NumberWithEntropyChosen_Str
 
-def CalculatingTheChecksum(NumberWithEntropyChosenInBitRepresentation_Str, EntropyChosenByTheUser_Int):
+def CalculatingTheChecksum(NumberWithEntropyChosenInBitRepresentation_Int, EntropyChosenByTheUser_Int):
 
     #Explaining the following line of code:
-    #hashlib.sha256() wants a byte variable as an argument, so inside it I included
-    #(NumberWithEntropyChosenInBitRepresentation_Str.encode()) to make the variabile in byte format
-    #Then i took the digest, from the sha256 hash object returned, and because digest() returns a byte variable
-    #I converted it in a hex string format with hex()
-    HashInHexFormat_Str = hashlib.sha256((NumberWithEntropyChosenInBitRepresentation_Str.encode())).digest().hex()
+    #hashlib.sha256() wants a byte variable as an argument
+    #I had the int representation of the Number generated, so
+    #With .to_bytes() i converted it in a byte variable
+    HashInHexFormat_Str = hashlib.sha256(NumberWithEntropyChosenInBitRepresentation_Int.to_bytes
+    (EntropyChosenByTheUser_Int, "little")).digest().hex()
+
+    print(HashInHexFormat_Str)
 
     #Explaining the following line of code:
     #Inside the bin() function i convert the Hash in the Hexadecimal format, into its int representation
@@ -30,7 +33,9 @@ def CalculatingTheChecksum(NumberWithEntropyChosenInBitRepresentation_Str, Entro
 
     Checksum_Str = HashInBinFormat_Str[:BitsToTakeFromTheCheckum_Int].zfill(BitsToTakeFromTheCheckum_Int)
 
-    return Checksum_Str
+    Checksum_Int = int(Checksum_Str, 2)
+
+    return Checksum_Int, Checksum_Str
 
 def GeneratingMnemonicWords(NumberPlusChecksum_Str):
 
@@ -80,3 +85,6 @@ def GeneratingMnemonicWordsSeed(StringContainingAllWords_Str):
     MasterSeed_Str = hashlib.pbkdf2_hmac(ALGORITHM_USED_STR, StringContainingAllWords_Str.encode(ENCODING_USED_STR), SALT_STR.encode(ENCODING_USED_STR), ITERATION_COUNT_INT).hex()
 
     return MasterSeed_Str, SaltPassword_Str
+
+
+CalculatingTheChecksum(1482673597477480105288751307582678338331394138594067610408022024597179027971267968830517531520892347, 128)

@@ -17,16 +17,16 @@ def GenerateMasterPrivateKeyAndMasterChainCode(MnemonicSeed_Str):
 
     return MasterPrivateKey_Str, MasterChainCode_Str
 
-def GenerateMasterPublicKey(MasterPrivateKey_Str):
+def PublicKey(PrivateKey_Str):
 
     #Converting the master private key in an object from the Coincurve library
-    MasterPrivateKey_Coincurve = PrivateKey(bytes.fromhex(MasterPrivateKey_Str))
+    PrivateKey_Coincurve = PrivateKey(bytes.fromhex(PrivateKey_Str))
 
     #Creating the Master Public Key
-    MasterPublicKey_Coincurve = MasterPrivateKey_Coincurve.public_key
+    PublicKey_Coincurve = PrivateKey_Coincurve.public_key
 
     #Extracting the coordinates from the public key (since the public key is a coordinate)
-    MasterPublicKeyXCoordinate_Int, MasterPublicKeyYCoordinate_Int = MasterPublicKey_Coincurve.point()
+    PublicKeyXCoordinate_Int, PublicKeyYCoordinate_Int = PublicKey_Coincurve.point()
 
     #Returning the public key's coordinates
-    return MasterPublicKeyXCoordinate_Int, MasterPublicKeyYCoordinate_Int
+    return PublicKeyXCoordinate_Int, PublicKeyYCoordinate_Int
