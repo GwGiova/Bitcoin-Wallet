@@ -14,8 +14,9 @@ NumberWithEntropyChosen_Int, NumberWithEntropyChosenBitRepresentation_Str = BIP3
 Checksum_Int, ChecksumBinFormat_Str = BIP39.CalculatingTheChecksum(NumberWithEntropyChosen_Int, EntropyChosenByTheUser_Int)
 
 #Number Generated + Checksum in its formats
-NumberPlusChecksum_Str = NumberWithEntropyChosenBitRepresentation_Str + ChecksumBinFormat_Str
-NumberPlusChecksum_Int = int(NumberPlusChecksum_Str, 2)
+NumberPlusChecksumInBinaryFormat_Str = NumberWithEntropyChosenBitRepresentation_Str + ChecksumBinFormat_Str
+NumberPlusChecksum_Int = int(NumberPlusChecksumInBinaryFormat_Str, 2)
 
-print(f"Number Plus Checksum (int): {NumberPlusChecksum_Int}")
-print(f"Number Plus Checksum (str): {NumberPlusChecksum_Str}")
+BIP39_MnemonicWordsList = BIP39.GeneratingMnemonicWords(NumberPlusChecksumInBinaryFormat_Str)
+
+print(BIP39_MnemonicWordsList)
