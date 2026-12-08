@@ -2,6 +2,9 @@ import hashlib
 import hmac
 from coincurve import PrivateKey
 
+SECP256K1_ORDER = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+
+
 def GenerateMasterPrivateKeyAndMasterChainCode(MnemonicSeed_Str):
 
     #I Inserted this constant variable to that if one day the BIP39 standard may change, the developers
@@ -17,16 +20,44 @@ def GenerateMasterPrivateKeyAndMasterChainCode(MnemonicSeed_Str):
 
     return MasterPrivateKey_Str, MasterChainCode_Str
 
-def PublicKey(PrivateKey_Str):
+def GenerateChildKeys(IsItHardened_Bool, ParentChainCode_Int, ParentPrivateKey_Int, ParentPublicKey_Int, Index_Int):
 
-    #Converting the master private key in an object from the Coincurve library
-    PrivateKey_Coincurve = PrivateKey(bytes.fromhex(PrivateKey_Str))
+    ParentChainCode_Bytes = ParentChainCode_Int.to_bytes(32, "big")
+    ParentPublicKey_Bytes = ParentPublicKey_Int.to_bytes(33, "big")
+    ParentPrivateKey_Bytes = ParentPrivateKey_Int.to_bytes(32, "big")
+    Index_Bytes = Index_Int.to_bytes(4, "big")
 
-    #Creating the Master Public Key
-    PublicKey_Coincurve = PrivateKey_Coincurve.public_key
+    if(IsItHardened_Bool == False):
 
-    #Extracting the coordinates from the public key (since the public key is a coordinate)
-    PublicKeyXCoordinate_Int, PublicKeyYCoordinate_Int = PublicKey_Coincurve.point()
+        I = hmac.new(ParentChainCode_Bytes, ParentPublicKey_Bytes + Index_Bytes, hashlib.sha512).digest().hex()
 
-    #Returning the public key's coordinates
-    return PublicKeyXCoordinate_Int, PublicKeyYCoordinate_Int
+        ChildChainCodeHexFormat_Str = I[64:]
+
+        ChildChainCode_Int = int(ChildChainCodeHexFormat_Str, 16)
+
+        ILowInHexFormat_Str = I[:64]
+
+        ILow_Int = int(ILowInHexFormat_Str, 16)
+
+        Sum = ParentPrivateKey_Int + ILow_Int
+
+        Secp256k1Modulus_Int = int(SECP256K1_ORDER, 16)
+
+        ChildPrivateKey_Int = Sum % Secp256k1Modulus_Int
+        ChildPrivateKey_Bytes = ChildPrivateKey_Int.to_bytes(32, "big")
+
+        PrivateKey_Coincurve = PrivateKey(ChildPrivateKey_Bytes)
+
+        PublicKey_Coincurve = PrivateKey_Coincurve.public_key
+
+        ChildPublicKeyXCoordinates_Int, ChildPublicKeyYCoordinates_Int = PublicKey_Coincurve.point()
+
+        ChildPublicKeyXCoordinates_Bytes = ChildPublicKeyXCoordinates_Int.to_bytes(32, "big")
+
+        ChildPublicKeyYCoordinates_Bytes = ChildPublicKeyYCoordinates_Int.to_bytes(32, "big")
+
+        ChildPublicKeyUncompressed_Bytes = b'\x04' + ChildPublicKeyXCoordinates_Bytes + ChildPublicKeyYCoordinates_Bytes
+
+        ChildPublicKeyUncompressedHexFormat_Str = hex(int.from_bytes(ChildPublicKeyUncompressed_Bytes, "big")).zfill(65)
+
+        return ChildChainCode_Int, ChildPrivateKey_Int, ChildPublicKeyUncompressedHexFormat_Str, ChildPublicKeyUncompressed_Bytes
